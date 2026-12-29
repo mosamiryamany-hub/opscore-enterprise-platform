@@ -25,3 +25,7 @@ These are intentionally outside the engineering scope and owned by you after acq
 
 ## Engineering Contact
 Included in the delivery package and confirmed at checkout — direct line to the core engineering team for the handover window.
+
+---
+
+**Contact:** [@OpsCorePlatform](https://t.me/OpsCorePlatform) — Telegram, for license questions, delivery walkthrough, and pre-purchase verification.
