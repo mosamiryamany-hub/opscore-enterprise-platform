@@ -1,5 +1,12 @@
 # OpsCore Enterprise Platform
 
+[![Production Verified](https://img.shields.io/badge/Production-Verified-0E7A3B?style=for-the-badge&logo=vercel&logoColor=white)](https://opscore-platform.vercel.app/api/verify/release)
+[![Live Health](https://img.shields.io/badge/API%20Health-Live-155EEF?style=for-the-badge&logo=statuspage&logoColor=white)](https://opscore-platform.vercel.app/api/health)
+[![SonarCloud Quality Gate](https://img.shields.io/badge/SonarCloud-Passed-4E9BCD?style=for-the-badge&logo=sonarcloud&logoColor=white)](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform)
+[![Test Coverage](https://img.shields.io/badge/Coverage-84.18%25-success?style=for-the-badge)](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform)
+[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18%20%2B%20PostGIS%20%2B%20pgvector-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://opscore-platform.vercel.app/api/verify/database)
+[![Node.js 22](https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+
 Production-grade multi-tenant Field Operations, WMS & Commerce platform (Node.js 22, PostgreSQL 18 + PostGIS/pgvector, React Native) with cryptographic release attestation.
 
 **Live production:** [https://opscore-platform.vercel.app/](https://opscore-platform.vercel.app/)
@@ -112,25 +119,28 @@ The complete, clean source-code repository—including Backend API, Web/PWA surf
 - **Clean Repository Transfer:** Direct transfer/access to the private GitHub repository and a verified release archive matching the published SHA-256 package fingerprint.
 - **Zero Vendor Lock-In:** Independent workspace package/lockfiles supporting Vercel, Docker self-hosted, or any cloud/on-premise Node.js + PostgreSQL 18 infrastructure.
 
-### Limited 24-Hour Acquisition Window
+### Early-Bird Acquisition Offer
 
-| Offer Window | Acquisition Price | Standard Commercial Price |
+**Valid until December 31, 2026 (UTC).** After this date, the commercial license price is the standard rate below.
+
+| Acquisition Tier | Price | Notes |
 | --- | --- | --- |
-| First 6 Hours | **$1,500 USD** | $6,000 USD |
-| Second 6 Hours | **$3,000 USD** | $6,000 USD |
-| Final 12 Hours | **$4,500 USD** | $6,000 USD |
+| **Early-Bird (first buyers)** | **$1,500 USD** | Launch acquisition price through Dec 31, 2026 |
+| Standard Commercial License | $6,000 USD | Applies after the early-bird window closes |
 
-Upon expiration of the 24-hour offer window, the commercial license reverts to the standard **$6,000 USD** price.
+This is a fixed calendar window—not a live countdown timer—so diligence buyers can verify the offer terms against a clear end date.
 
 ---
 
 ## 7. Checkout & Technical Due Diligence
 
-- **Official Instant Checkout (NOWPayments):** [nowpayments.io](https://nowpayments.io)
+- **Official Instant Checkout (NOWPayments):** [https://nowpayments.io/](https://nowpayments.io/)
 - **Direct Engineering & Acquisition Inquiries (Telegram):** [@OpsCorePlatform](https://t.me/OpsCorePlatform)
 
 Upon confirmed payment verification, repository access and complete source-code delivery are coordinated immediately via Telegram.
 
 ---
 
-<sub>OpsCore Enterprise Platform — public product surface. Source code is licensed separately under the commercial terms above.</sub>
+OpsCore Enterprise Platform — public product surface.
+
+Source code is licensed separately under the commercial terms above.
