@@ -76,6 +76,9 @@ Full commercial license: **operate, modify, and redistribute** (including rebran
 
 **Secure checkout (direct payment link):** [https://nowpayments.io/payment/?iid=6429949985](https://nowpayments.io/payment/?iid=6429949985)
 
+**Direct contact — Telegram:** [**@OpsCorePlatform**](https://t.me/OpsCorePlatform) — licensing questions, delivery walkthrough, or pre-purchase verification.
+
+
 Delivery after payment confirmation: private source-repository access + complete delivery package + handover session. Exact deliverables, external dependencies, and the step-by-step process: [BUYER-GUIDE.md](./BUYER-GUIDE.md). License terms: [LICENSE-TERMS.md](./LICENSE-TERMS.md).
 
 ## 7. Documentation
@@ -83,5 +86,7 @@ Delivery after payment confirmation: private source-repository access + complete
 [Architecture](./ARCHITECTURE.md) · [Deployment](./DEPLOYMENT.md) · [Security](./SECURITY.md) · [Buyer Guide](./BUYER-GUIDE.md) · [Changelog](./CHANGELOG.md) · [License Terms](./LICENSE-TERMS.md)
 
 ---
+
+**Contact:** [@OpsCorePlatform](https://t.me/OpsCorePlatform) · **Checkout:** [https://nowpayments.io/payment/?iid=6429949985](https://nowpayments.io/payment/?iid=6429949985)
 
 *All evidence links on this page were HTTP-verified and the gate values read from the live proof endpoint on 2026-12-29.*
