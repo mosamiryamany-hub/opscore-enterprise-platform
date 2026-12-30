@@ -2,91 +2,147 @@
 
 [![Production Verified](https://img.shields.io/badge/Production-Verified-0E7A3B?style=for-the-badge&logo=vercel&logoColor=white)](https://opscore-platform.vercel.app/api/verify/release)
 [![Live Health](https://img.shields.io/badge/API%20Health-Live-155EEF?style=for-the-badge&logo=statuspage&logoColor=white)](https://opscore-platform.vercel.app/api/health)
-[![SonarCloud Quality Gate](https://img.shields.io/badge/SonarCloud-Quality%20Gate%20Passed-4E9BCD?style=for-the-badge&logo=sonarcloud&logoColor=white)](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform)
-[![Security](https://img.shields.io/badge/Security-Hardened-8A2BE2?style=for-the-badge&logo=shield&logoColor=white)](./SECURITY.md)
+[![SonarCloud Quality Gate](https://img.shields.io/badge/SonarCloud-Passed-4E9BCD?style=for-the-badge&logo=sonarcloud&logoColor=white)](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform)
+[![Test Coverage](https://img.shields.io/badge/Coverage-84.18%25-success?style=for-the-badge)](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform)
 [![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18%20%2B%20PostGIS%20%2B%20pgvector-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://opscore-platform.vercel.app/api/verify/database)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![24h License](https://img.shields.io/badge/24h%20License-%24224%20USD-FF6B00?style=for-the-badge)](https://t.me/OpsCorePlatform)
 
-**Production-deployed, multi-tenant Field Operations, WMS & Commerce platform** — engineered for enterprise logistics, warehouse execution, field workforce orchestration, dispatch/GIS, and omnichannel commerce. Delivered as **full source code under a commercial operating license** (operate, modify, redistribute, rebrand).
+Production-grade multi-tenant Field Operations, WMS & Commerce platform (Node.js 22, PostgreSQL 18 + PostGIS/pgvector, React Native) with cryptographic release attestation.
 
-**Live production:** [https://opscore-platform.vercel.app/](https://opscore-platform.vercel.app/) · **Machine-readable release proof:** [api/verify/release](https://opscore-platform.vercel.app/api/verify/release)
-
----
-
-## 1. Executive Overview
-
-OpsCore runs the complete operational journey **Store → WMS → Fulfilment → Dispatch → Delivery → Customer Portal** on one deterministic, database-enforced core. Every state transition is governed by forced Row-Level Security, idempotent event processing (Inbox/Outbox with retry, dedup, DLQ, replay), an append-only inventory ledger, and cryptographically signed release provenance.
-
-This is not a template. It is the system that is running in production today — and the proof is public and machine-readable, not a PDF.
-
-## 2. Independently Verifiable Evidence (all links live-checked)
-
-| Claim | Evidence | Link |
-|---|---|---|
-| Platform live | HTTP 200 (verified 2026-12-29) | [opscore-platform.vercel.app](https://opscore-platform.vercel.app/) |
-| Health endpoint | HTTP 200 (verified 2026-12-29) | [/api/health](https://opscore-platform.vercel.app/api/health) |
-| Release status **PASS**; source commit & deployment identity bound | `sourceCommitIdentitySource: github-actions-cli-assertion`; deployment `production` | [/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
-| Production tenant isolation | gate `productionIsolationCertification = CERTIFIED` | [/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
-| Release archive signature & attestation | `PASS` / `PASS_CI_VERIFIED` (Cosign) | [/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
-| Point-in-time recovery (Neon PITR, full production data scope) | `PASS_PRODUCTION_FULL_DATA_PITR_SCOPE` | [/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
-| Recovery bundle (paired B2/DR scope) | `PASS_PRODUCTION_FULL_DATA_RECOVERY_SCOPE` | [/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
-| Signed tenant-session route coverage | `PASS_PRODUCTION_ROUTE_SCOPE` (68/68 signed production routes) | [/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
-| SonarCloud Quality Gate | **PASSED — 0 new issues, 0 security hotspots** (verified 2026-12-28) | [SonarCloud new code](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform) |
-| Security rating & measures | live measures page | [SonarCloud measures](https://sonarcloud.io/component_measures?id=mosamiryamany-hub_opscore-platform&metric=security_rating&view=list) |
-
-Buyer-residual items (by design, owned by the buyer after acquisition): commercial map & telephony licensing, store publishing accounts, code-signing keys, human translation review — tracked as `REMAINING_BUYER` gates on the same public proof endpoint.
-
-## 3. Eight Operator Workspaces
-
-| # | Workspace | Purpose |
-|---|---|---|
-| 1 | **Control Plane** | Organization, access and tenant administration |
-| 2 | **Dispatcher Map (GIS)** | Live field mapping, routing overlays, geo-fenced operations |
-| 3 | **WMS & Fulfilment** | Warehouses, bins, stock, ledger, reservations, serials |
-| 4 | **Commerce Storefront** | Orders, marketplace, payments, fulfillment pipeline |
-| 5 | **Customer Portal** | Order tracking, notifications, self-service |
-| 6 | **Contact Center** | 100-locale multilingual customer operations |
-| 7 | **Decision Simulation & Workflow Command** | Rollback-safe scenario simulation and transition previews |
-| 8 | **World Model / Observability** | Operational digital twin, anomaly & predictive intelligence surfaces |
-
-## 4. Technology Stack & Requirements
-
-- **Runtime:** Node.js 22.x (single codebase: API + web)
-- **Database:** PostgreSQL 18 + PostGIS (geospatial) + pgvector (vector search); SQLite engine included for zero-dependency local evaluation
-- **Clients:** Web/PWA (23 locales), Contact Center (100 locales), React Native (Android + iOS full source)
-- **Hosting options:** Vercel (running in production today), Docker self-hosted (Compose + PostgreSQL + Caddy), direct Node.js — see [DEPLOYMENT.md](./DEPLOYMENT.md)
-
-## 5. Security, Isolation & Recovery
-
-- Forced **Row-Level Security** across the tenant schema with signed tenant-context session binding — production gate **CERTIFIED**
-- Append-only inventory ledger enforced by database triggers; HMAC-SHA256 token-fingerprinted sessions; strict CSP; CSRF protection
-- Full-data **PITR** on Neon plus paired **Backblaze B2** backup/restore — both production-scope gates **PASS**
-- Detailed posture: [SECURITY.md](./SECURITY.md)
-
-## 6. Acquisition — Limited Launch Offer
-
-Full commercial license: **operate, modify, and redistribute** (including rebranding), with complete source delivery. This is a license grant, not a rental.
-
-| Launch window (24 hours) | Price | Standard |
-|---|---|---|
-| First 6 hours | **$1,500** | ~~$6,000~~ |
-| Second 6 hours | **$3,000** | ~~$6,000~~ |
-| Final 12 hours | **$4,500** | ~~$6,000~~ |
-| After the window | $6,000 | $6,000 |
-
-**Secure checkout (direct payment link):** [https://nowpayments.io/payment/?iid=6429949985](https://nowpayments.io/payment/?iid=6429949985)
-
-**Direct contact — Telegram:** [**@OpsCorePlatform**](https://t.me/OpsCorePlatform) — licensing questions, delivery walkthrough, or pre-purchase verification.
-
-
-Delivery after payment confirmation: private source-repository access + complete delivery package + handover session. Exact deliverables, external dependencies, and the step-by-step process: [BUYER-GUIDE.md](./BUYER-GUIDE.md). License terms: [LICENSE-TERMS.md](./LICENSE-TERMS.md).
-
-## 7. Documentation
-
-[Architecture](./ARCHITECTURE.md) · [Deployment](./DEPLOYMENT.md) · [Security](./SECURITY.md) · [Buyer Guide](./BUYER-GUIDE.md) · [Changelog](./CHANGELOG.md) · [License Terms](./LICENSE-TERMS.md)
+**Live production:** [https://opscore-platform.vercel.app/](https://opscore-platform.vercel.app/)
 
 ---
 
-**Contact:** [@OpsCorePlatform](https://t.me/OpsCorePlatform) · **Checkout:** [https://nowpayments.io/payment/?iid=6429949985](https://nowpayments.io/payment/?iid=6429949985)
+## 1. Executive Technical Overview
 
-*All evidence links on this page were HTTP-verified and the gate values read from the live proof endpoint on 2026-12-29.*
+OpsCore Enterprise is a production-deployed, multi-tenant operational command and commerce platform engineered for high-reliability enterprise logistics, warehouse execution, field workforce orchestration, and omnichannel commerce.
+
+Unlike loosely coupled SaaS templates, OpsCore is built around a deterministic, database-enforced architecture. Every operational state transition—from customer checkout to warehouse inventory ledger mutation and field work-order dispatch—is governed by strict tenant isolation, idempotent event processing, and cryptographically verifiable supply-chain provenance.
+
+---
+
+## 2. System Topology & Operational Architecture
+
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│                        Clients & Operator Surfaces                        │
+│  Web / PWA (23 locales) · Contact Center (100 locales) · RN Android/iOS  │
+└───────────────────────────────┬──────────────────────────────────────────┘
+                                │ HTTPS / signed session cookies
+┌───────────────────────────────▼──────────────────────────────────────────┐
+│              OpsCore Runtime (Node.js 22 — modular monorepo)              │
+│  REST / operational APIs · Control Plane · WMS · Dispatch · Commerce     │
+│  Idempotent Inbox/Outbox · CSP / CSRF · HMAC token fingerprints          │
+└───────────────────────────────┬──────────────────────────────────────────┘
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        │                       │                       │
+        ▼                       ▼                       ▼
+┌───────────────┐     ┌─────────────────┐     ┌──────────────────┐
+│ PostgreSQL 18 │     │  Neon PITR      │     │ Backblaze B2     │
+│ + PostGIS     │     │  full-data      │     │ encrypted paired │
+│ + pgvector    │     │  recovery       │     │ backup bundles   │
+│ RLS FORCED    │     └─────────────────┘     └──────────────────┘
+│ 189+ tables   │
+└───────────────┘
+
+Supply chain: GitHub Actions → CodeQL → Cosign (Sigstore) → CycloneDX SBOM → SHA-256 provenance
+```
+
+---
+
+## 3. Comprehensive Engineering Specifications
+
+| Domain | Architectural Implementation & Engineering Standard |
+| --- | --- |
+| **Core Runtime** | Node.js 22.x unified server runtime serving both REST/operational APIs and web surfaces from a structured, modular monorepo. |
+| **Database & Extensions** | PostgreSQL 18 configured with PostGIS (geospatial workforce tracking, polygon territories, and routing) and pgvector (AI semantic retrieval and knowledge indexing). |
+| **Zero-Dependency Evaluation** | Embedded SQLite execution engine enabling instant local evaluation, CI smoke testing, and offline developer onboarding with zero external infrastructure. |
+| **Multi-Tenant Isolation** | PostgreSQL Row-Level Security (RLS) ENABLED and FORCED across 189+ tenant tables (42+ granular RLS policies), enforced via cryptographically signed tenant-context session binding. Verified against cross-tenant leakage across 68 signed-session routes. |
+| **Authentication & Edge Security** | Token-fingerprinted sessions (HMAC-SHA256), strict Content Security Policy (CSP), CSRF mitigation, hardened HTTP security headers, OIDC-ready authentication architecture, and fail-closed production hold gates. |
+| **Event-Driven Reliability** | Idempotent Inbox/Outbox pattern supporting deterministic retries, message deduplication, Dead-Letter Queues (DLQ), and event replay—eliminating lost or duplicate order/dispatch executions. |
+| **Immutable Inventory Ledger** | Append-only financial/inventory ledger enforced directly at the database layer via PostgreSQL triggers, serial/reservation integrity constraints, and 100+ versioned SQL migrations (000–100+). |
+| **Disaster Recovery & PITR** | Full-data Neon Point-in-Time Recovery (PITR) validated via SHA-256 content-hash parity across 190 tables (0 mismatches), paired with encrypted Backblaze B2 paired-bundle backup/restore workflows. |
+| **Observability & Assurance** | Pre-configured Grafana observability dashboards, real-time runtime evidence gates, chaos engineering suites, load-testing benchmarks, and 84.18% automated test coverage. |
+| **Software Supply Chain** | Automated GitHub Actions CI/CD, CodeQL static security analysis, Sigstore Cosign keyless blob signing, CycloneDX SBOM generation, and SHA-256 provenance manifests bound to branch-protected `main`. |
+| **Cross-Platform Clients** | **Web & PWA:** Responsive multi-surface interface localized in 23 languages.<br>**Contact Center:** Governed omnichannel workspace supporting 100 languages.<br>**Mobile:** Native Android & iOS applications built on React Native / Expo. |
+| **Deployment Topologies** | Production-verified on Vercel, containerized Docker Self-Hosted (Docker Compose + PostgreSQL 18 + Caddy with automatic TLS), and direct bare-metal/VPS Node.js hosting. |
+
+---
+
+## 4. Eight Dedicated Operator Workspaces
+
+1. **Authenticated Control Plane** — Safe-mode orchestration, anomaly ledger inspection, dynamic feature flags, and cryptographic recovery bundle export.
+2. **Warehouse Operations (WMS)** — Strict role-separated internal console for receiving, putaway, cycle counts, procurement, and stock control.
+3. **Order Fulfillment Desk** — High-throughput pick, pack, manifest, and ship execution isolated from public storefront traffic.
+4. **GIS & Field Dispatch Control Room** — Real-time geospatial dispatcher map, technician telemetry, SLA tracking, and work-order routing.
+5. **Digital Twin Engine** — Live operational state modeling, asset lifecycle signals, and verifiable database-resident event-chain integrity.
+6. **Governed Contact Center** — Multilingual customer service workspace with confidence-scored AI handoffs and encrypted conversation transcripts.
+7. **Commerce Storefront** — Customer-facing catalog, cart, checkout, payment orchestration, and real-time order tracking.
+8. **Customer Service Portal** — Dedicated self-service workspace for work orders, field appointments, support cases, and documents.
+
+---
+
+## 5. Independent Live Verification & Cryptographic Proof
+
+Every claim in this specification is backed by publicly accessible, machine-verifiable endpoints bound to the live production deployment (**v0.11.62**):
+
+| Proof | Endpoint |
+| --- | --- |
+| **Live Production Deployment** | [https://opscore-platform.vercel.app/](https://opscore-platform.vercel.app/) |
+| **Same-Origin Health Telemetry** | [https://opscore-platform.vercel.app/api/health](https://opscore-platform.vercel.app/api/health) |
+| **Machine-Readable Release Proof (Schema v2)** | [https://opscore-platform.vercel.app/api/verify/release](https://opscore-platform.vercel.app/api/verify/release) |
+| **Static Analysis & Code Quality Gate (SonarCloud)** | [SonarCloud — mosamiryamany-hub_opscore-platform](https://sonarcloud.io/summary/new_code?id=mosamiryamany-hub_opscore-platform) |
+
+The release proof endpoint exposes real-time verification verdicts for production isolation certification, **68/68** signed tenant routes, Neon PITR SHA-256 parity, and Cosign CI signature verification.
+
+### Transparent Disclosure of Buyer Residuals
+
+In accordance with enterprise technical due diligence standards, the public `/api/verify/release` contract explicitly separates core certified platform capabilities from buyer-owned external integrations (`REMAINING_BUYER`):
+
+1. **Mobile App Store Artifacts** — Buyer-specific Apple Developer / Google Play signing certificates, native binary builds, and store submission.
+2. **Native Linguistic Review** — Native-speaker QA for the 99 machine-drafted Contact Center locale files (structural JSON integrity is verified).
+3. **Licensed Geospatial Tiles/Routing** — Buyer-owned commercial map provider API keys (e.g., Mapbox/Google Maps) and routing quotas.
+4. **Licensed Telephony / SIP** — Buyer-owned external call-center/telephony provider credentials and carrier trunks.
+
+---
+
+## 6. Commercial Acquisition & Source-Code Licensing
+
+The complete, clean source-code repository—including Backend API, Web/PWA surfaces, 100+ PostgreSQL migrations, React Native Android/iOS source code, Docker Compose/Caddy configurations, and CI/CD provenance workflows—is held in a **Private GitHub Repository** and offered under a **Perpetual Commercial License**.
+
+### License grant (what $224 includes)
+
+- **Use** — deploy and operate the platform commercially
+- **Modify** — change, extend, and rebrand the source
+- **Resell** — redistribute and sell under your own brand (non-exclusive)
+
+This is a **perpetual, non-exclusive commercial license** for the delivered source snapshot. It is **not** a transfer of intellectual-property ownership and **not** an exclusive grant.
+
+### 24-hour price card — fixed window
+
+| Item | Value |
+| --- | --- |
+| **Offer price** | **$224 USD** |
+| **Rights** | Use · Modify · Resell (non-exclusive) |
+| **Window** | **24 hours only** |
+| **Window ends (UTC)** | **2026-12-31T07:00:00Z** |
+| **Standard price after window** | **$6,000 USD** |
+
+After `2026-12-31T07:00:00Z`, the offer reverts automatically to the standard **$6,000 USD** commercial license price.
+
+---
+
+## 7. Checkout & Technical Due Diligence
+
+- **Official Instant Checkout (NOWPayments):** [https://nowpayments.io/](https://nowpayments.io/)
+- **Direct Engineering & Acquisition Inquiries (Telegram):** [@OpsCorePlatform](https://t.me/OpsCorePlatform)
+
+Upon confirmed payment verification, repository access and complete source-code delivery are coordinated immediately via Telegram.
+
+---
+
+OpsCore Enterprise Platform — public product surface.
+
+Source code is licensed separately under the commercial terms above.
